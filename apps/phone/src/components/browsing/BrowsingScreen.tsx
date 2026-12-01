@@ -334,10 +334,11 @@ const BrowsingPage = memo(function BrowsingPage({ tab }: { tab: BrowserTab }) {
   const layout = underBar ? { pageBottom: 0, toneBottom: design === "material" ? 0 : barSlotHeight } : pageInsets(collapse.collapses, barSlotHeight, browseLayout.pageOverlap);
   const fullscreen = usePages((s) => s.fullscreen[tab.id] ?? false);
   const barCleared = fullscreen || finding || searching;
-  const coveredBottom = obscuredBottom({ insetsScroll: Platform.OS === "ios", bar: barSlotHeight, collapses: collapse.collapses, cleared: barCleared });
+  const collapsedPillBottom = design === "material" ? insets.bottom + materialBottomBar.inset + materialBarPill.height : hostPillLayout.height;
+  const coveredBottom = obscuredBottom({ insetsScroll: Platform.OS === "ios", bar: barSlotHeight, pill: collapsedPillBottom, collapses: collapse.collapses, cleared: barCleared });
   const obscured = underBar ? { top: insets.top, bottom: coveredBottom } : undefined;
   const pageFitRoom = fittedBottom({ bar: barSlotHeight, cleared: barCleared, underBar, collapses: collapse.collapses, overlap: browseLayout.pageOverlap });
-  const materialSummaryBottom = fullscreen || searching ? insets.bottom : collapse.collapsed ? insets.bottom + materialBottomBar.inset + materialBarPill.height : barSlotHeight;
+  const materialSummaryBottom = fullscreen || searching ? insets.bottom : collapse.collapsed ? collapsedPillBottom : barSlotHeight;
   const summaryBottomInset = design === "material" ? materialSummaryBottom : undefined;
   const painted = useSharedValue(false);
   useEffect(() => {
