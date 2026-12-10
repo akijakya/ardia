@@ -1,3 +1,5 @@
+import { HOST_PILL_HEIGHT, materialBarPill, materialBottomBar } from "./barPillLayout.ts";
+import { FLOATING_BAR_PLACE, floatingBarCenter } from "./deckGeometry.ts";
 import type { Design } from "./design.ts";
 
 export type ScrollDirection = "up" | "down";
@@ -23,6 +25,12 @@ export type PageInsets = { pageBottom: number; toneBottom: number };
 
 export function pageInsets(collapses: boolean, barHeight: number, overlap: number): PageInsets {
   return collapses ? { pageBottom: 0, toneBottom: barHeight } : { pageBottom: barHeight - overlap, toneBottom: overlap };
+}
+
+export function collapsedPillBottom(navigationInset: number, design: Design, os: string): number {
+  if (design === "material") return navigationInset + materialBottomBar.inset + materialBarPill.height;
+  if (design === "redesigned") return floatingBarCenter(navigationInset, os) - FLOATING_BAR_PLACE.control / 2 + HOST_PILL_HEIGHT;
+  return HOST_PILL_HEIGHT;
 }
 
 export type BarCover = { insetsScroll: boolean; bar: number; pill: number; collapses: boolean; cleared: boolean };
